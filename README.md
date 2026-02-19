@@ -1,44 +1,68 @@
 # SmartBookmarks 🔖
 
-A real-time bookmark manager built with **Next.js (App Router)**, **Supabase**, and **Tailwind CSS**. Sign in with Google, save bookmarks, and sync them instantly across all your tabs and devices.
+A production-ready, real-time bookmark manager built with **Next.js 15 (App Router)**, **Supabase**, and **Tailwind CSS**.
+
+Sign in with Google, securely store personal bookmarks, and sync them instantly across multiple tabs and devices — without refreshing the page.
+
+---
 
 ## 🔗 Live Demo
 
-> **Vercel URL**: _(Add your deployed URL here)_
+🌍 **Production URL:**  
+[https://smart-bookmark-silk.vercel.app/login](https://smart-bookmark-silk.vercel.app/login) (Example URL)
 
 ---
 
-## ✨ Features
+## ✨ Core Features
 
-- **Google OAuth** — Sign in with your Google account (no email/password)
-- **Add & Delete Bookmarks** — Save any URL with a title, delete when no longer needed
-- **Private Bookmarks** — Each user can only see their own bookmarks (enforced via Row Level Security)
-- **Real-time Sync** — Open two tabs, add a bookmark in one, and it appears in the other instantly — no page refresh needed
-- **Responsive Design** — Works on desktop, tablet, and mobile
-- **Dark Theme** — Sleek, modern dark UI with glassmorphism effects
-
----
-
-## 🛠️ Tech Stack
-
-| Technology | Purpose |
-| --- | --- |
-| **Next.js 15** (App Router) | Frontend framework with server-side rendering |
-| **Supabase** | Auth (Google OAuth), PostgreSQL database, Realtime subscriptions |
-| **Tailwind CSS** | Utility-first styling |
-| **Vercel** | Deployment platform |
+- 🔐 **Google OAuth Authentication** (No email/password)
+- ➕ **Add & Delete Bookmarks**
+- 🔒 **Private User Data** (Row Level Security enforced)
+- ⚡ **Real-Time Synchronization** using Supabase Realtime
+- 📱 **Fully Responsive Design**
+- 🌙 **Modern Dark UI with Glassmorphism**
 
 ---
 
-## 🚀 Getting Started
+## 🏗 Architecture Overview
 
-### Prerequisites
+**Frontend:**  
+Next.js 15 (App Router, SSR + Client Components)
 
-- Node.js 18+ and npm
-- A [Supabase](https://supabase.com) account
-- A [Google Cloud Console](https://console.cloud.google.com) project for OAuth credentials
+**Backend Services (Supabase):**
+- Google OAuth Authentication
+- PostgreSQL Database
+- Row Level Security (RLS)
+- Real-time subscriptions
 
-### 1. Clone the repository
+**Deployment:**  
+Vercel (CI/CD Enabled)
+
+---
+
+## 🛠 Tech Stack
+
+| Technology | Role |
+|------------|------|
+| **Next.js 15** | Frontend + SSR |
+| **Supabase** | Auth, Database, Realtime |
+| **PostgreSQL** | Data Storage |
+| **Tailwind CSS** | Styling |
+| **Vercel** | Deployment |
+
+---
+
+# 🚀 Getting Started
+
+## Prerequisites
+
+- Node.js 18+
+- Supabase account
+- Google Cloud Console project
+
+---
+
+## 1️⃣ Clone Repository
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/smart-bookmark-app.git
@@ -46,94 +70,99 @@ cd smart-bookmark-app
 npm install
 ```
 
-### 2. Set up Supabase
+## 2️⃣ Supabase Setup
 
-1. Create a new project at [supabase.com](https://supabase.com)
-2. Go to **SQL Editor** and run the contents of [`supabase-setup.sql`](./supabase-setup.sql) — this creates the `bookmarks` table, Row Level Security policies, and enables Realtime
-3. Go to **Authentication → Providers → Google** and enable it:
-   - Create OAuth credentials at [Google Cloud Console](https://console.cloud.google.com/apis/credentials)
-   - Set the **Authorized redirect URI** to: `https://<your-supabase-project>.supabase.co/auth/v1/callback`
-   - Copy the Client ID and Client Secret into Supabase
-4. Go to **Database → Replication** and confirm Realtime is enabled for the `bookmarks` table
+### Create Project
+1. Go to [https://supabase.com](https://supabase.com)
+2. Create a new project
 
-### 3. Configure environment variables
+### Run SQL Setup
+1. Navigate to **SQL Editor**
+2. Run contents of `supabase-setup.sql`. This will:
+   - Create `bookmarks` table
+   - Enable Row Level Security (RLS)
+   - Create RLS policies
+   - Enable Realtime support
 
-Create a `.env.local` file in the project root:
+## 3️⃣ Enable Google OAuth
 
-```env
+### In Google Cloud Console:
+1. Create OAuth Client ID
+2. Configure **Authorized JavaScript Origins**:
+   - `http://localhost:3000`
+   - `https://smart-bookmark-silk.vercel.app`
+3. Configure **Authorized Redirect URI**:
+   - `https://<your-project-id>.supabase.co/auth/v1/callback`
+
+### In Supabase:
+1. Go to **Authentication → Providers → Google**
+2. Enable Google
+3. Paste **Client ID** & **Client Secret**
+4. Save changes
+
+## 4️⃣ Configure Environment Variables
+
+Create `.env.local`:
+
+```
 NEXT_PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 ```
 
-You can find these values in **Supabase Dashboard → Settings → API**.
+Find these values in **Supabase → Settings → API**.
 
-### 4. Run locally
+## 5️⃣ Run Locally
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000).
 
 ---
 
-## 📦 Deploy to Vercel
+## 🌍 Deploy to Vercel
 
-1. Push your code to a GitHub repository
-2. Go to [vercel.com](https://vercel.com), import your GitHub repo
-3. Add the environment variables (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`) in Vercel project settings
-4. Deploy!
-5. **Important**: After deployment, add your Vercel URL to the Google OAuth **Authorized redirect URIs**:
-   - `https://your-app.vercel.app/auth/callback`
-   - Also update **Site URL** in Supabase → Authentication → URL Configuration to your Vercel URL
+1. Push code to GitHub
+2. Import repository into Vercel
+3. Add environment variables in Vercel settings
+4. Deploy
+
+### After deployment:
+
+1. **Update Google OAuth:** Add production origin `https://smart-bookmark-silk.vercel.app`
+2. **Update Supabase:** Go to **Authentication → URL Configuration** and set `Site URL = https://smart-bookmark-silk.vercel.app`
 
 ---
 
-## 🐛 Problems Faced & Solutions
+## 🐛 Engineering Challenges & Solutions
 
-### 1. Supabase SSR Cookie Handling
+### 1️⃣ Supabase SSR Cookie Handling
+**Problem:** Auth tokens were not persisting across App Router server components.  
+**Solution:** Used `@supabase/ssr`, implemented `createBrowserClient` and `createServerClient`, and added `middleware.ts` for token refresh.  
+**Result:** Stable authentication across client and server.
 
-**Problem**: Supabase auth tokens were not persisting across page navigations in Next.js App Router server components.
+### 2️⃣ Realtime Not Triggering
+**Problem:** Realtime updates were not firing.  
+**Solution:**
+1. Ran `ALTER PUBLICATION supabase_realtime ADD TABLE bookmarks;`
+2. Subscribed using `postgres_changes`.
+3. Filtered events by `user_id`.
 
-**Solution**: Used `@supabase/ssr` package which provides `createBrowserClient` and `createServerClient` with proper cookie handling. Implemented middleware (`src/middleware.ts`) to refresh auth tokens on every request, ensuring seamless session management between client and server.
+### 3️⃣ useSearchParams Crash (Next.js 15)
+**Problem:** `useSearchParams()` requires a `<Suspense>` boundary in Next.js build.  
+**Solution:** Extracted `LoginContent` component and wrapped it inside `<Suspense>` in the parent component.
 
-### 2. Real-time Subscriptions Not Working
+### 4️⃣ OAuth Redirect Mismatch
+**Problem:** `redirect_uri_mismatch` error after deployment.  
+**Solution:** Registered all environments (localhost and production) in Google Cloud Console and updated Supabase Site URL.
 
-**Problem**: Initially, real-time updates were not being received for bookmark changes.
-
-**Solution**: Needed to:
-1. Enable Realtime on the `bookmarks` table via `ALTER PUBLICATION supabase_realtime ADD TABLE bookmarks;`
-2. Use the correct channel subscription format with `postgres_changes` event type
-3. Filter INSERT events by `user_id` to only receive the current user's bookmarks
-
-### 3. useSearchParams Requires Suspense in Next.js 15
-
-**Problem**: The login page crashed because `useSearchParams()` must be wrapped in a `<Suspense>` boundary in Next.js App Router.
-
-**Solution**: Split the login page into a `LoginContent` component (uses `useSearchParams`) and a `LoginPage` wrapper that provides the `<Suspense>` boundary with a loading fallback.
-
-### 4. Row Level Security (RLS) Blocking Inserts
-
-**Problem**: After enabling RLS, bookmark inserts were being rejected with a permission error.
-
-**Solution**: Created separate RLS policies for SELECT, INSERT, and DELETE operations. The INSERT policy uses `WITH CHECK (auth.uid() = user_id)` to ensure users can only insert bookmarks with their own `user_id`.
-
-### 5. OAuth Redirect URI Mismatch
-
-**Problem**: Google OAuth would fail with a "redirect_uri_mismatch" error after deployment.
-
-**Solution**: Need to register both development and production callback URLs:
-- Development: `http://localhost:3000/auth/callback`
-- Production: `https://your-app.vercel.app/auth/callback`
-- Supabase callback: `https://your-project.supabase.co/auth/v1/callback`
-
-Also set the **Site URL** in Supabase Authentication settings to the production URL.
-
-### 6. Duplicate Bookmarks on Real-time INSERT
-
-**Problem**: When a user adds a bookmark, it appeared twice — once from the local insert response and once from the real-time subscription.
-
-**Solution**: Added a deduplication check in the real-time INSERT handler: `if (prev.some((b) => b.id === newBookmark.id)) return prev;` — skips adding the bookmark if it already exists in state.
+### 5️⃣ Duplicate Realtime Inserts
+**Problem:** Bookmark appeared twice due to local state update + realtime event.  
+**Solution:** Added deduplication logic:
+```typescript
+if (prev.some((b) => b.id === newBookmark.id)) return prev;
+```
 
 ---
 
@@ -142,24 +171,17 @@ Also set the **Site URL** in Supabase Authentication settings to the production 
 ```
 src/
 ├── app/
-│   ├── auth/callback/route.ts   # OAuth callback handler
-│   ├── dashboard/page.tsx       # Main bookmark dashboard (real-time)
-│   ├── login/page.tsx           # Google sign-in page
-│   ├── page.tsx                 # Root redirect
-│   ├── layout.tsx               # Root layout
-│   └── globals.css              # Global styles
+│   ├── auth/callback/route.ts  # OAuth callback
+│   ├── dashboard/page.tsx      # Protected dashboard
+│   ├── login/page.tsx          # Login page
+│   ├── layout.tsx              # Root layout
+│   └── globals.css             # Global styles
 ├── components/
-│   ├── AddBookmarkForm.tsx      # Form to add a new bookmark
-│   ├── BookmarkCard.tsx         # Individual bookmark display
-│   └── Navbar.tsx               # Navigation bar with auth state
+│   ├── AddBookmarkForm.tsx
+│   ├── BookmarkCard.tsx
+│   └── Navbar.tsx
 ├── lib/
-│   ├── supabase.ts              # Browser Supabase client
-│   └── supabase-server.ts       # Server Supabase client
-└── middleware.ts                # Auth token refresh + route protection
+│   ├── supabase.ts             # Client-side Supabase
+│   └── supabase-server.ts      # Server-side Supabase
+└── middleware.ts               # Auth protection
 ```
-
----
-
-## 📝 License
-
-MIT
