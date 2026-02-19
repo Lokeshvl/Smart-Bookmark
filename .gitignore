@@ -1,0 +1,15 @@
+# dependencies
+node_modules/
+
+# next build
+.next/
+
+# environment variables
+.env.local
+.env
+
+# logs
+*.log
+
+# OS files
+.DS_Store
